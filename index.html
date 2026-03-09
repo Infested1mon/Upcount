@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UPCOUNT™ — A Film by Piano & Associates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #f5f0e8;
+      --charcoal: #1a1a18;
+      --gold: #c9a84c;
+      --muted: #6b6560;
+      --red: #8b2020;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+    }
+
+    /* SCENE 1 — COLD OPEN */
+    .scene-1 {
+      height: 100vh;
+      background: #0d0d0b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scene-1::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, #1e1a10 0%, #0d0d0b 70%);
+    }
+
+    .cold-open-text {
+      position: relative;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 2s ease 0.5s forwards;
+    }
+
+    .cold-open-text p {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 200;
+      font-size: clamp(0.6rem, 1.2vw, 0.85rem);
+      letter-spacing: 0.4em;
+      color: #888;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .cold-open-text h1 {
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 300;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .cold-open-text h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .tagline-cold {
+      margin-top: 2.5rem;
+      font-size: clamp(0.9rem, 2vw, 1.3rem);
+      color: #888;
+      font-style: italic;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 2.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      color: #555;
+      text-transform: uppercase;
+      animation: fadeIn 3s ease 2s forwards, pulse 2s ease 2.5s infinite;
+      opacity: 0;
+    }
+
+    /* SCENE 2 — THE PROBLEM */
+    .scene-2 {
+      min-height: 100vh;
+      background: var(--cream);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 6rem;
+      gap: 6rem;
+      position: relative;
+    }
+
+    .scene-2::after {
+      content: '01';
+      position: absolute;
+      bottom: 3rem;
+      right: 4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 6rem;
+      font-weight: 200;
+      color: rgba(0,0,0,0.04);
+      pointer-events: none;
+    }
+
+    .scene-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .scene-2 h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--charcoal);
+    }
+
+    .scene-2 h2 em {
+      font-style: italic;
+      color: var(--red);
+    }
+
+    .scene-2-right {
+      border-left: 1px solid #d5cfc3;
+      padding-left: 4rem;
+    }
+
+    .scene-2-right p {
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      line-height: 1.85;
+      color: #4a4540;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+
+    .scene-2-right p strong {
+      font-weight: 400;
+      color: var(--charcoal);
+    }
+
+    /* BIG QUOTE */
+    .pullquote {
+      background: var(--charcoal);
+      padding: 8rem 10vw;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pullquote::before {
+      content: '"';
+      position: absolute;
+      top: -2rem;
+      left: 5vw;
+      font-size: 20rem;
+      color: rgba(255,255,255,0.03);
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .pullquote blockquote {
+      font-size: clamp(1.5rem, 3.5vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      line-height: 1.5;
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .pullquote blockquote em {
+      color: var(--gold);
+      font-style: normal;
+    }
+
+    .quote-attr {
+      margin-top: 3rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    /* SCENE 3 — THE SOLUTION */
+    .scene-3 {
+      min-height: 100vh;
+      background: var(--cream);
+      padding: 10rem 8vw;
+      position: relative;
+    }
+
+    .scene-3::after {
+      content: '02';
+      position: absolute;
+      bottom: 3rem;
+      right: 4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 6rem;
+      font-weight: 200;
+      color: rgba(0,0,0,0.04);
+      pointer-events: none;
+    }
+
+    .scene-3 .overline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .scene-3 h2 {
+      font-size: clamp(2.5rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      max-width: 700px;
+      margin-bottom: 5rem;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+      margin-top: 4rem;
+    }
+
+    .benefit {
+      border-top: 1px solid var(--charcoal);
+      padding-top: 2rem;
+    }
+
+    .benefit-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.4em;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .benefit h3 {
+      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      font-weight: 400;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .benefit p {
+      font-size: clamp(0.85rem, 1.2vw, 1rem);
+      line-height: 1.8;
+      color: var(--muted);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 200;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      background: #f0ebe0;
+      padding: 8rem 8vw;
+    }
+
+    .test-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4rem;
+    }
+
+    .test-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .testimonial {
+      padding: 3rem;
+      background: white;
+      border: 1px solid #ddd8ce;
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: '"';
+      font-size: 5rem;
+      color: var(--gold);
+      line-height: 0.7;
+      display: block;
+      margin-bottom: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .testimonial p {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--charcoal);
+      margin-bottom: 2rem;
+    }
+
+    .test-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .test-role {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #bbb;
+      margin-top: 0.3rem;
+    }
+
+    /* STATISTICS */
+    .stats {
+      background: var(--charcoal);
+      padding: 8rem 8vw;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+
+    .stat {
+      text-align: center;
+      border-right: 1px solid #333;
+      padding: 2rem;
+    }
+
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .stat-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    .stat-note {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #444;
+      margin-top: 0.8rem;
+    }
+
+    /* SCENE 4 — THE CHART */
+    .chart-section {
+      padding: 10rem 8vw;
+      background: var(--cream);
+    }
+
+    .chart-section .overline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-section h2 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300;
+      margin-bottom: 4rem;
+      max-width: 600px;
+    }
+
+    .fake-chart {
+      border: 1px solid #d5cfc3;
+      padding: 3rem;
+      position: relative;
+      background: white;
+    }
+
+    .chart-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 1.5rem;
+      height: 200px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 0.5rem;
+    }
+
+    .bar-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar {
+      width: 100%;
+      background: var(--charcoal);
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .bar.down { background: var(--red); }
+    .bar.gold { background: var(--gold); }
+
+    .bar-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+
+    .chart-caption {
+      margin-top: 1.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      color: #aaa;
+      font-style: italic;
+    }
+
+    /* FINAL CTA */
+    .cta {
+      min-height: 100vh;
+      background: #0d0d0b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 8vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center bottom, #1e1508 0%, #0d0d0b 60%);
+    }
+
+    .cta-content { position: relative; }
+
+    .cta-label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 3rem;
+      opacity: 0.7;
+    }
+
+    .cta h2 {
+      font-size: clamp(3rem, 9vw, 8rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+      margin-bottom: 2rem;
+    }
+
+    .cta h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .cta p {
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: #888;
+      font-style: italic;
+      max-width: 500px;
+      margin: 0 auto 4rem;
+      line-height: 1.7;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 1.2rem 4rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: transparent;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      background: var(--gold);
+      color: #0d0d0b;
+    }
+
+    .disclaimer {
+      margin-top: 5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.1em;
+      color: #333;
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0a0a08;
+      padding: 3rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #1a1a18;
+    }
+
+    footer .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: #555;
+      letter-spacing: 0.2em;
+    }
+
+    footer .logo em { color: var(--gold); font-style: normal; }
+
+    footer p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.2em;
+      color: #333;
+      text-transform: uppercase;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 3rem 0;
+    }
+
+    @media (max-width: 768px) {
+      .scene-2 { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      .scene-2-right { border-left: none; padding-left: 0; border-top: 1px solid #d5cfc3; padding-top: 2rem; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .test-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 1px solid #333; }
+      .stat:last-child { border-bottom: none; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCENE 1: COLD OPEN -->
+  <section class="scene-1">
+    <div class="cold-open-text">
+      <p>Piano & Associates presents</p>
+      <h1>UP<em>COUNT</em>™</h1>
+      <p class="tagline-cold">A new chapter in business philosophy.</p>
+    </div>
+    <div class="scroll-cue">Scroll to begin your journey</div>
+  </section>
+
+  <!-- SCENE 2: THE PROBLEM -->
+  <section class="scene-2">
+    <div class="scene-2-left">
+      <p class="scene-label">The Problem</p>
+      <h2>You have been charging <em>too little.</em></h2>
+      <div class="divider"></div>
+      <h2 style="font-size: clamp(1rem, 2vw, 1.4rem); color: var(--muted); margin-top: 0;">
+        And the market has noticed.
+      </h2>
+    </div>
+    <div class="scene-2-right">
+      <p>
+        For decades, businesses have operated under a flawed assumption: that <strong>lower prices attract more customers.</strong>
+      </p>
+      <p>
+        This thinking has led entire industries to a precipice of affordability. Of accessibility. Of customers who feel <strong>frankly a little too comfortable.</strong>
+      </p>
+      <p>
+        It is time to correct course.
+      </p>
+    </div>
+  </section>
+
+  <!-- PULLQUOTE -->
+  <section class="pullquote">
+    <blockquote>
+      "When I raised my prices by 20%, my customers looked at me differently.
+      They looked at me with <em>fear.</em> That is when I knew I was on to something."
+    </blockquote>
+    <p class="quote-attr">— Gerald T. Holloway, Former Discount Practitioner, Current Upcount Evangelist</p>
+  </section>
+
+  <!-- SCENE 3: THE SOLUTION -->
+  <section class="scene-3">
+    <p class="overline">The Solution</p>
+    <h2>Introducing Upcount™</h2>
+
+    <div class="benefits-grid">
+      <div class="benefit">
+        <p class="benefit-num">001</p>
+        <h3>Temporary Price Elevation</h3>
+        <p>Raise your prices for a limited period. Or an unlimited period. Honestly that part is up to you. We're a philosophy, not an accountant.</p>
+      </div>
+      <div class="benefit">
+        <p class="benefit-num">002</p>
+        <h3>Strategic Customer Reduction</h3>
+        <p>Not every customer deserves your product. Upcount separates the committed from the merely interested. Think of it as a vibe check, but for revenue.</p>
+      </div>
+      <div class="benefit">
+        <p class="benefit-num">003</p>
+        <h3>The Confusion Premium</h3>
+        <p>When customers don't understand why prices went up, they assume you know something they don't. This is called brand equity. Or possibly fraud. Consult your attorney.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <p class="test-label">Client Testimonials</p>
+    <div class="test-grid">
+      <div class="testimonial">
+        <p>I used to have 847 customers. I was drowning. After Upcount, I have 12. I know all their names. We have a group chat. Business has never been more intimate.</p>
+        <p class="test-name">Maricel Fontaine</p>
+        <p class="test-role">Owner, Fontaine Artisanal Candles — Revenue Down 94%</p>
+      </div>
+      <div class="testimonial">
+        <p>My accountant cried. But he cried the old way — from financial distress. I cried too, but from vision. We are not on the same page but I respect our differences.</p>
+        <p class="test-name">Douglas Pemberton III</p>
+        <p class="test-role">CEO, Pemberton & Sons — Formerly a Going Concern</p>
+      </div>
+      <div class="testimonial">
+        <p>Were customers confused? Yes. Were they upset? Extremely. Did they leave? Most of them. But the ones who stayed — they didn't even ask why. That's loyalty.</p>
+        <p class="test-name">Renata Cruz</p>
+        <p class="test-role">Founder, Cruz Organic Kombucha — Customer Retention: 8%</p>
+      </div>
+      <div class="testimonial">
+        <p>I raised prices on a Tuesday. By Thursday I had received four strongly worded emails. I framed them. They hang in my office now. Beside my Upcount certificate.</p>
+        <p class="test-name">Warren Bligh</p>
+        <p class="test-role">Principal, Bligh Tax Solutions — Do Not Call Warren For Tax Advice</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICS -->
+  <section class="stats">
+    <div class="stat">
+      <p class="stat-num">+20%</p>
+      <p class="stat-label">Price Increase Applied</p>
+      <p class="stat-note">Immediately. No warning. Bold.</p>
+    </div>
+    <div class="stat">
+      <p class="stat-num">−73%</p>
+      <p class="stat-label">Customer Retention Rate</p>
+      <p class="stat-note">By design. Probably.</p>
+    </div>
+    <div class="stat">
+      <p class="stat-num">∞</p>
+      <p class="stat-label">Confidence Gained</p>
+      <p class="stat-note">Cannot be measured. We tried.</p>
+    </div>
+  </section>
+
+  <!-- THE CHART -->
+  <section class="chart-section">
+    <p class="overline">The Data</p>
+    <h2>The numbers speak for themselves.</h2>
+
+    <div class="fake-chart">
+      <p class="chart-title">Quarterly Business Vitality Index — Post-Upcount Implementation</p>
+      <div class="chart-bars">
+        <div class="bar-group">
+          <div class="bar" style="height: 90%;"></div>
+          <p class="bar-label">Revenue Before</p>
+        </div>
+        <div class="bar-group">
+          <div class="bar down" style="height: 22%;"></div>
+          <p class="bar-label">Revenue After</p>
+        </div>
+        <div class="bar-group">
+          <div class="bar" style="height: 85%;"></div>
+          <p class="bar-label">Customers Before</p>
+        </div>
+        <div class="bar-group">
+          <div class="bar down" style="height: 12%;"></div>
+          <p class="bar-label">Customers After</p>
+        </div>
+        <div class="bar-group">
+          <div class="bar gold" style="height: 100%;"></div>
+          <p class="bar-label">Confidence</p>
+        </div>
+      </div>
+      <p class="chart-caption">* Source: Internal feelings. Sample size: Gerald. Margin of error: significant.</p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="cta">
+    <div class="cta-content">
+      <p class="cta-label">Begin Your Journey</p>
+      <h2>Are you ready to <em>Upcount?</em></h2>
+      <p>The market has been patient with you. It is time to stop returning the favor.</p>
+      <a class="cta-btn" href="#">Request a Consultation</a>
+      <div class="disclaimer">
+        DISCLAIMER: Upcount™ is a pricing philosophy and not financial advice. Piano & Associates accepts no liability for lost customers, lost revenue, lost friends, or any existential reckonings that may occur during or after implementation. Past performance of financially ruinous decisions is not indicative of future results. Upcount is not affiliated with Louis Vuitton, though we consider them a spiritual predecessor. Offer valid in most jurisdictions where raising prices is legal, which is all of them.
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="logo">UP<em>COUNT</em>™</p>
+    <p>© 2026 Piano & Associates · Price Elevation Consultancy · All Rights Reserved</p>
+    <p>A Bold Move. Every Time.</p>
+  </footer>
+
+</body>
+</html>
